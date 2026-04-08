@@ -1,0 +1,350 @@
+:root {
+  --background: #141414; /* Define a cor de fundo principal */
+  --text-primary: #ffffff; /* Define a cor do texto principal */
+  --text-secondary: #aaaaaa; /* Define a cor do texto secundário */
+  --border-color: #aaaaaa; /* Define a cor da borda */
+  --hover-color: red; /* Define a cor para o estado hover */
+}
+
+body {
+  position: relative; /* Define o body como referência para o botão absoluto */
+  background-color: var(
+    --background
+  ); /* Define a cor de fundo do corpo da página */
+  color: var(--text-primary); /* Define a cor do texto do corpo da página */
+  font-family:
+    "Helvetica Neue", Helvetica, Arial, sans-serif; /* Define a família da fonte */
+  display: flex; /* Ativa o layout flexbox */
+  justify-content: center; /* Centraliza o conteúdo horizontalmente */
+  align-items: center; /* Centraliza o conteúdo verticalmente */
+  min-height: 100vh; /* Usa min-height para garantir que o conteúdo não seja cortado */
+  margin: 0; /* Remove a margem padrão */
+  padding: 2rem 0 6rem; /* Adiciona preenchimento, com espaço extra embaixo para o botão de tema */
+  box-sizing: border-box; /* Garante que o padding não afete a largura total */
+  text-align: center; /* Centraliza o texto */
+}
+
+main {
+  max-width: 800px; /* Define a largura máxima para o elemento principal */
+  width: 90%; /* Adiciona uma largura relativa */
+}
+
+h1 {
+  font-size: clamp(
+    2rem,
+    3.5vw,
+    3.5rem
+  ); /* Tamanho de fonte responsivo com limites */
+  font-weight: 400; /* Define o peso da fonte */
+}
+
+ul {
+  display: flex; /* Ativa o layout flexbox */
+  flex-wrap: wrap; /* Permite que os itens quebrem para a próxima linha */
+  justify-content: center; /* Centraliza os itens */
+  gap: clamp(1rem, 2vw, 2rem); /* Espaçamento responsivo */
+  list-style: none; /* Remove os marcadores da lista */
+  padding: 0; /* Remove o preenchimento padrão */
+  margin: 2em 0; /* Define a margem */
+}
+
+li a {
+  text-decoration: none; /* Remove o sublinhado do link */
+}
+
+figure {
+  margin: 0; /* Remove a margem padrão */
+  transition: transform 0.2s ease-in-out; /* Adiciona uma transição suave para a propriedade transform */
+}
+
+img {
+  width: clamp(80px, 10vw, 150px); /* Largura responsiva com limites */
+  height: clamp(80px, 10vw, 150px); /* Altura responsiva com limites */
+  object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+  border: 0.2vw solid var(--background); /* Define a borda da imagem */
+  border-radius: 10px; /* Arredonda os cantos da imagem */
+  transition: border-color 0.2s ease-in-out; /* Adiciona uma transição suave para a cor da borda */
+}
+
+figcaption {
+  color: var(--text-secondary); /* Define a cor da legenda */
+  font-size: clamp(
+    1rem,
+    1.3vw,
+    1.25rem
+  ); /* Tamanho de fonte responsivo com limites */
+  margin-top: 0.5em; /* Define a margem superior */
+  transition: color 0.2s ease-in-out; /* Adiciona uma transição suave para a cor do texto */
+}
+
+li a:hover figure {
+  transform: scale(1.1); /* Aumenta o tamanho da figura em 10% no hover */
+}
+
+li a:hover img {
+  border-color: var(
+    --hover-color
+  ); /* Altera a cor da borda da imagem no hover */
+}
+
+li a:hover figcaption {
+  color: var(--hover-color); /* Altera a cor da legenda no hover */
+}
+
+.adm {
+  display: inline-block; /* Faz com que o link se comporte como um bloco, mas em linha */
+  margin: 2em 0 0; /* Ajusta a margem */
+  border-radius: 4px; /* Arredonda os cantos */
+  color: var(--border-color); /* Define a cor do texto */
+  padding: 0.5em 1.5em; /* Define o preenchimento interno */
+  font-size: clamp(
+    0.9rem,
+    1.2vw,
+    1.1rem
+  ); /* Tamanho de fonte responsivo com limites */
+  text-decoration: none; /* Remove o sublinhado do link */
+  letter-spacing: 2px; /* Aumenta o espaçamento entre as letras */
+  transition: all 0.2s ease-in-out; /* Adiciona uma transição suave para todas as propriedades */
+}
+
+.adm:hover {
+  color: var(--hover-color); /* Altera a cor do texto no hover */
+  border-color: var(--hover-color); /* Altera a cor da borda no hover */
+  transform: scale(1.1); /* Aumenta o tamanho do link em 10% no hover */
+}
+
+.adm {
+    background-color: white;
+}
+
+@media (max-width: 600px) {
+  ul {
+    flex-direction: column; /* Organiza os perfis verticalmente */
+    align-items: center; /* Centraliza os perfis no eixo cruzado */
+  }
+
+  h1 {
+    margin-bottom: 1.5em; /* Adiciona espaço abaixo do título */
+  }
+}
+
+/* Novos estilos para corrigir a semântica da lista */
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  ol {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+}
+
+/* Estilos do Modo Claro e Botão de Tema */
+
+body.light-mode {
+  --background: #f0f0f0;
+  --text-primary: #141414;
+  --text-secondary: #555555;
+  --border-color: #333333;
+  --hover-color: #d91921; /* Vermelho Netflix */
+}
+
+/* O fundo da imagem precisa acompanhar o tema */
+.light-mode img {
+    border-color: var(--background);
+}
+
+#theme-toggle {
+    position: absolute; 
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background-color: var(--text-secondary);
+    color: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 50%; /* Make it a circle */
+    width: 50px; /* Fixed width */
+    height: 50px; /* Fixed height */
+    cursor: pointer;
+    font-size: 1.5rem; /* Increase icon size */
+    display: flex;
+    justify-content: center; /* Center icon horizontally */
+    align-items: center; /* Center icon vertically */
+    padding: 0; /* Remove padding */
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#theme-toggle:hover {
+    background-color: var(--hover-color);
+    color: #ffffff;
+    border-color: var(--hover-color);
+}
+
+/* Estilos do Modal de Gerenciamento de Perfis */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-color: var(--background);
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.modal-content h2, .modal-content h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.edit-profile-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.edit-profile-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  object-fit: cover;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.edit-profile-item img:hover {
+  transform: scale(1.1);
+}
+
+.edit-profile-item img.selected {
+  opacity: 1;
+  border-color: var(--text-primary);
+}
+
+.btn-delete-profile {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-delete-profile:hover {
+  transform: scale(1.2);
+}
+
+.edit-profile-item input, #new-profile-name {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+#new-profile-name {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+
+.new-profile-form p {
+  margin: 0.5rem 0;
+}
+
+.avatar-selection {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.avatar-option {
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+  border: 2px solid transparent;
+}
+
+.avatar-option:hover {
+  transform: scale(1.1);
+}
+
+.avatar-option.selected {
+  opacity: 1;
+  border-color: var(--text-primary);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-primary {
+  background-color: var(--text-primary);
+  color: var(--background);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--text-primary);
+}
+
+.btn-add {
+  width: 100%;
+  background-color: var(--hover-color);
+  color: #fff;
+}
+
+/* Garante que o modal de avatar fique sobre o de gerenciamento */
+#avatar-modal {
+  z-index: 2010;
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Quem está assistindo?</h1>
+      <section>
+        <ul>
+          <li>
+            <ol id="profiles-list">
+              <li>
+                <a href="assets/catalogo/catalogo.html" class="profile-link">
+                  <figure> <!-- Perfil 1 --> 
+                    <img src="assets/perfil-1.jpg" alt="Foto do Perfil 1" />
+                    <figcaption>Amigão</figcaption>
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a href="assets/catalogo/catalogo.html" class="profile-link">
+                  <figure> <!-- Perfil 2 -->  
+                    <img src="assets/perfil-2.jpg" alt="Foto de Perfil 2 " />
+                    <figcaption>Cozinheiro</figcaption>
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a href="assets/catalogo/catalogo.html" class="profile-link">
+                  <figure> <!-- Perfil 3 --> 
+                    <img src="assets/perfil-3.png" alt="Foto de Perfil 3 " />
+                    <figcaption>Herói</figcaption>
+                  </figure>
+                </a>
+              </li>
+            </ol>
+          </li>
+        </ul>
+      </section>
+      <a class="adm" href="#">Gerenciar perfis</a>
+    </main>
+    <button id="theme-toggle">☀️</button>
+    
+    <!-- Modal de Gerenciamento de Perfis -->
+    <div id="manage-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Gerenciar Perfis</h2>
+        
+        <div id="edit-profiles-section">
+          <!-- JS irá injetar os perfis atuais aqui para edição -->
+        </div>
+
+        <h3>Adicionar Novo Perfil</h3>
+        <div class="new-profile-form">
+          <input type="text" id="new-profile-name" placeholder="Nome do perfil" />
+          <p>Escolha um avatar:</p>
+          <div class="avatar-selection">
+            <img src="assets/perfil-1.jpg" class="avatar-option selected" data-src="assets/perfil-1.jpg" alt="Avatar 1">
+            <img src="assets/perfil-2.jpg" class="avatar-option" data-src="assets/perfil-2.jpg" alt="Avatar 2">
+            <img src="assets/perfil-3.png" class="avatar-option" data-src="assets/perfil-3.png" alt="Avatar 3">
+            <img src="assets/perfil-4.png" class="avatar-option" data-src="assets/perfil-4.png" alt="Avatar 4" onerror="this.style.display='none'">
+            <img src="assets/perfil-4.jpg" class="avatar-option" data-src="assets/perfil-4.jpg" alt="Avatar 4" onerror="this.style.display='none'">
+          </div>
+          <button id="add-profile-btn" class="btn btn-add">Adicionar Perfil</button>
+        </div>
+
+        <div class="modal-actions">
+          <button id="save-profiles-btn" class="btn btn-primary">Salvar Alterações</button>
+          <button id="cancel-profiles-btn" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Seleção de Avatar para Edição -->
+    <div id="avatar-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Selecione a nova foto</h2>
+        <div class="avatar-selection" id="edit-avatar-grid">
+          <!-- JS irá injetar as opções aqui -->
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-avatar-btn" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script que cuida dos temas -->
+    <script src="app.js" defer></script>
+    <script src="index.js" defer></script>
+
+  </body>
+</html>
